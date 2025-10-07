@@ -8,23 +8,51 @@ datasource db {
 }
 
 model user {
-  id                      String    @id @default(uuid())
-  name                    String    @db.VarChar(99)
-  email                   String    @unique @db.VarChar(99)
-  password                String?   @db.VarChar(100)
-  refreshToken            String?   @db.Text
-  role                    user_role @default(USER)
+  id                      String            @id @default(uuid())
+  name                    String            @db.VarChar(99)
+  email                   String            @unique @db.VarChar(99)
+  password                String?           @db.VarChar(100)
+  refreshToken            String?           @db.Text
+  role                    user_role         @default(USER)
   emailVerified           DateTime?
-  emailVerificationToken  String?   @db.VarChar(100)
+  emailVerificationToken  String?           @db.VarChar(100)
   emailVerificationExpires DateTime?
-  passwordResetToken      String?   @db.VarChar(100)
+  passwordResetToken      String?           @db.VarChar(100)
   passwordResetExpires    DateTime?
   image                   String?
-  createdAt               DateTime  @default(now())
-  updatedAt               DateTime  @updatedAt
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+  jobRequisitions         job_requisition[]
+}
+
+model job_requisition {
+  id              String                   @id @default(uuid())
+  title           String                   @db.VarChar(200)
+  department      String                   @db.VarChar(100)
+  location        String                   @db.VarChar(100)
+  jobType         String                   @db.VarChar(50)
+  description     String                   @db.Text
+  requirements    String                   @db.Text
+  salaryRange     String?                  @db.VarChar(100)
+  status          job_requisition_status   @default(DRAFT)
+  createdById     String
+  createdBy       user                     @relation(fields: [createdById], references: [id])
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
 }
 
 enum user_role {
   ADMIN
   USER
+}
+
+enum job_requisition_status {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  OPEN
+  CLOSED
+  FILLED
+  CANCELLED
 }
