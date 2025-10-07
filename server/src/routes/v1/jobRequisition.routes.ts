@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { JobRequisitionController } from '@/controllers/jobRequisition.controller';
 import { JobRequisitionService } from '@/services/jobRequisition.service';
 import { validateRequest } from '@/middleware/validateRequest';
+import { requireAuth } from '@/middleware/authMiddleware';
 import {
   createJobRequisitionSchema,
   updateJobRequisitionSchema,
@@ -14,11 +15,12 @@ const jobRequisitionController = new JobRequisitionController(new JobRequisition
 
 router.post(
   '/',
+  requireAuth,
   validateRequest(createJobRequisitionSchema),
   jobRequisitionController.createJobRequisition
 );
 
-router.get('/', jobRequisitionController.getAllJobRequisitions);
+router.get('/', requireAuth, jobRequisitionController.getAllJobRequisitions);
 
 router.get('/my', jobRequisitionController.getMyJobRequisitions);
 

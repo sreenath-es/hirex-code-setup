@@ -27,3 +27,25 @@ export interface CreateJobRequisitionData {
   requirements: string;
   salaryRange?: string;
 }
+
+export interface DashboardStats {
+  totalJobs: number;
+  statusCounts: Record<string, number>;
+  jobsByDepartment: Array<{
+    department: string;
+    count: number;
+  }>;
+  jobsByType: Array<{
+    type: string;
+    count: number;
+  }>;
+  recentJobs: Array<{
+    id: string;
+    title: string;
+    department: string;
+    location: string;
+    jobType: string;
+    status: string;
+    createdAt: string;
+  }>;
+}

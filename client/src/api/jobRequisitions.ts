@@ -1,6 +1,6 @@
 import type { JobRequisition, CreateJobRequisitionData } from '../types';
 
-const API_BASE = 'http://localhost:3001/api/v1';
+const API_BASE = '/api/v1';
 
 export const jobRequisitionsApi = {
   async getAll(): Promise<JobRequisition[]> {

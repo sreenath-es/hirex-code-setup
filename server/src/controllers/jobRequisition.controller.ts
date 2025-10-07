@@ -2,6 +2,9 @@ import { Request, Response, NextFunction } from 'express';
 import { JobRequisitionService } from '@/services/jobRequisition.service';
 import { ApiResponse } from '@/utils/apiResponse';
 import { BaseController } from '@/controllers/base.controller';
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
 
 export class JobRequisitionController extends BaseController {
   constructor(private jobRequisitionService: JobRequisitionService) {
