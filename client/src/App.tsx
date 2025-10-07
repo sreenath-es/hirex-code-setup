@@ -1,35 +1,80 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
+import { JobRequisitionForm } from './components/JobRequisitionForm';
+import { JobRequisitionList } from './components/JobRequisitionList';
+import { jobRequisitionsApi } from './api/jobRequisitions';
+import { JobRequisition, CreateJobRequisitionData } from './types';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [jobRequisitions, setJobRequisitions] = useState<JobRequisition[]>([]);
+  const [showForm, setShowForm] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    loadJobRequisitions();
+  }, []);
+
+  const loadJobRequisitions = async () => {
+    try {
+      setLoading(true);
+      const data = await jobRequisitionsApi.getAll();
+      setJobRequisitions(data);
+    } catch (error) {
+      console.error('Failed to load job requisitions:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCreateJobRequisition = async (data: CreateJobRequisitionData) => {
+    try {
+      await jobRequisitionsApi.create(data);
+      await loadJobRequisitions();
+      setShowForm(false);
+    } catch (error) {
+      console.error('Failed to create job requisition:', error);
+    }
+  };
+
+  const handleDeleteJobRequisition = async (id: string) => {
+    if (confirm('Are you sure you want to delete this job requisition?')) {
+      try {
+        await jobRequisitionsApi.delete(id);
+        await loadJobRequisitions();
+      } catch (error) {
+        console.error('Failed to delete job requisition:', error);
+      }
+    }
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app">
+      <header className="app-header">
+        <h1>HireX - Job Requisitions Portal</h1>
+        {!showForm && (
+          <button onClick={() => setShowForm(true)} className="btn-primary">
+            + New Job Requisition
+          </button>
+        )}
+      </header>
+
+      <main className="app-main">
+        {showForm ? (
+          <JobRequisitionForm
+            onSubmit={handleCreateJobRequisition}
+            onCancel={() => setShowForm(false)}
+          />
+        ) : loading ? (
+          <div className="loading">Loading job requisitions...</div>
+        ) : (
+          <JobRequisitionList
+            jobRequisitions={jobRequisitions}
+            onDelete={handleDeleteJobRequisition}
+          />
+        )}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
