@@ -69,6 +69,7 @@
     "express-winston": "^4.2.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
+    "jwks-rsa": "^3.2.0",
     "module-alias": "^2.2.3",
     "nodemailer": "^6.9.16",
     "prom-client": "^15.1.3",

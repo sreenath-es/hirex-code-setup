@@ -17,7 +17,7 @@ const envSchema = z.object({
     MSAL_AUTHORITY: z.string().url(),
     AZURE_TENANT_ID: z.string().uuid(),
     AZURE_CLIENT_ID: z.string().uuid(),
-    PORT: z.number().default(5000)
+    PORT: z.string().transform(Number).default('5000')
 });
 
 export const ENV = envSchema.parse(process.env);
