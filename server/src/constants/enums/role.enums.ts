@@ -1,0 +1,8 @@
+const ROLE = {
+  USER: 'USER',
+  ADMIN: 'ADMIN',
+  HIRING_MANAGER: 'HIRING_MANAGER',
+  RECRUITER: 'RECRUITER',
+};
+
+export default ROLE;
