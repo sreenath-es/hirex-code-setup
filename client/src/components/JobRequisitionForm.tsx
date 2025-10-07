@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CreateJobRequisitionData } from '../types';
+import type { CreateJobRequisitionData } from '../types';
 
 interface JobRequisitionFormProps {
   onSubmit: (data: CreateJobRequisitionData) => void;

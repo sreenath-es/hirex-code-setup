@@ -1,4 +1,4 @@
-import { JobRequisition, CreateJobRequisitionData } from '../types';
+import type { JobRequisition, CreateJobRequisitionData } from '../types';
 
 const API_BASE = 'http://localhost:3001/api/v1';
 

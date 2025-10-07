@@ -1,4 +1,4 @@
-import { JobRequisition } from '../types';
+import type { JobRequisition } from '../types';
 
 interface JobRequisitionListProps {
   jobRequisitions: JobRequisition[];

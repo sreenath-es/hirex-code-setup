@@ -3,7 +3,7 @@ import './App.css';
 import { JobRequisitionForm } from './components/JobRequisitionForm';
 import { JobRequisitionList } from './components/JobRequisitionList';
 import { jobRequisitionsApi } from './api/jobRequisitions';
-import { JobRequisition, CreateJobRequisitionData } from './types';
+import type { JobRequisition, CreateJobRequisitionData } from './types';
 
 function App() {
   const [jobRequisitions, setJobRequisitions] = useState<JobRequisition[]>([]);
