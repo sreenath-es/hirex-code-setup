@@ -1,6 +1,7 @@
 import express, { Router } from 'express';
 import dashboardRoutes from '@/routes/v1/dashboard.routes';
 import healthRoutes from '@/routes/v1/health.routes';
+import jobRequisitionRoutes from '@/routes/v1/jobRequisition.routes';
 
 const router: Router = express.Router();
 
@@ -8,6 +9,7 @@ const router: Router = express.Router();
 const routes: Route[] = [
   { path: '/dashboard', route: dashboardRoutes },
   { path: '/health', route: healthRoutes },
+  { path: '/job-requisitions', route: jobRequisitionRoutes },
 ];
 
 /**
